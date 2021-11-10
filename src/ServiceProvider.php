@@ -13,12 +13,12 @@ class ServiceProvider extends \Illuminate\Support\ServiceProvider
 {
     public function boot()
     {
-        $stubs = realpath(__DIR__.'/../published');
+        $stubs = realpath(__DIR__ . '/../published');
         $timestamp = Carbon::now()->format('Y_m_d_His');
 
         $this->publishes([
-            $stubs.'/config.stub' => config_path('model_locking.php'),
-            $stubs.'/migration.stub' => database_path("migrations/{$timestamp}_create_model_locks_table.php"),
+            $stubs . '/config.stub' => config_path('model_locking.php'),
+            $stubs . '/migration.stub' => database_path("migrations/{$timestamp}_create_model_locks_table.php"),
         ]);
     }
 

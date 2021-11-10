@@ -24,16 +24,25 @@
         }
     ],
     "require": {
-        "php": "^7.3",
-        "illuminate/database": "^5.8|^6.0|^7.0|^8.0",
-        "illuminate/queue": "^5.8|^6.0|^7.0|^8.0"
+        "php": "^7.3|^8.0",
+        "illuminate/database": "^8.0",
+        "illuminate/queue": "^8.0"
     },
     "require-dev": {
-        "kahlan/kahlan": "~2.5"
+        "kahlan/kahlan": "~2.5",
+        "phpunit/phpunit": "^9.5",
+        "orchestra/testbench": "^6.23",
+        "friendsofphp/php-cs-fixer": "^3.2",
+        "brianium/paratest": "^6.3"
     },
     "autoload": {
         "psr-4": {
             "Sofa\\ModelLocking\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
         }
     },
     "minimum-stability": "stable",
@@ -43,5 +52,13 @@
                 "Sofa\\ModelLocking\\ServiceProvider"
             ]
         }
+    },
+    "scripts": {
+        "check-cs-fixer-version": "./vendor/bin/php-cs-fixer --version",
+        "check-style": "./vendor/bin/php-cs-fixer fix --dry-run",
+        "fix-style": "./vendor/bin/php-cs-fixer fix",
+        "test": "./vendor/bin/phpunit",
+        "test-debug": "export _PHPUNIT_DEBUG=1; ./vendor/bin/phpunit",
+        "test-cov": "phpdbg -qrr ./vendor/bin/phpunit --coverage-html coverage --coverage-text --colors=always"
     }
 }

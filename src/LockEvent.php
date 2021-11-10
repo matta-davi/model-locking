@@ -3,7 +3,6 @@
 namespace Sofa\ModelLocking;
 
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 
 /**
  * @package sofa/model-locking
@@ -57,6 +56,6 @@ abstract class LockEvent
      */
     public function broadcastAs()
     {
-        return config('model_locking.broadcast_as.'.static::class) ?: static::class;
+        return config('model_locking.broadcast_as.' . static::class) ?: static::class;
     }
 }

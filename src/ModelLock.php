@@ -5,6 +5,7 @@ namespace Sofa\ModelLocking;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * @package sofa/model-locking
@@ -13,10 +14,22 @@ use Illuminate\Contracts\Auth\Authenticatable;
  */
 class ModelLock extends Model
 {
+    use HasFactory;
+
     /** @var array Attributes mutated to Carbon */
     protected $casts = [
         'locked_until' => 'datetime',
     ];
+
+    /**
+     * Create a new factory instance for the model.
+     *
+     * @return \Illuminate\Database\Eloquent\Factories\Factory
+     */
+    protected static function newFactory()
+    {
+        return \Database\Factories\ModelLockFactory::new();
+    }
 
     /**
      * Register 'saving' event handler that will take care of storing default values on the lock.
@@ -28,15 +41,15 @@ class ModelLock extends Model
         parent::boot();
 
         static::saving(function ($lock) {
-            if (!$lock->isDirty('locked_until')) {
+            if (! $lock->isDirty('locked_until')) {
                 $lock->locked_until = $lock->lockTimestamp();
             }
 
-            if (!$lock->user_id) {
+            if (! $lock->user_id) {
                 $lock->user_id = $lock->lockingUser();
             }
 
-            if (!$lock->token) {
+            if (! $lock->token) {
                 $lock->token = $lock->generateToken();
             }
         });
@@ -96,9 +109,9 @@ class ModelLock extends Model
      *                         DateTime|Carbon object or parsable date string @see strtotime()
      * @param  \Illuminate\Contracts\Auth\Authenticatable|integer|string $user
      *                         Identifier of the user who is locking the model
+     * @throws \Exception                   When provided $duration cannot be parsed into valid date time object.
      * @return $this
      *
-     * @throws \Exception                   When provided $duration cannot be parsed into valid date time object.
      */
     public function lock($duration = null, $user = null)
     {
@@ -117,7 +130,7 @@ class ModelLock extends Model
      */
     protected function lockTimestamp($duration = null)
     {
-        if (!$duration) {
+        if (! $duration) {
             $duration = config('model_locking.duration', '5 minutes');
         }
 

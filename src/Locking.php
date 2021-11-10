@@ -92,10 +92,10 @@ trait Locking
     public function lock($duration = null, $user = null)
     {
         if ($duration instanceof Authenticatable) {
-            list($user, $duration) = [$duration, null];
+            [$user, $duration] = [$duration, null];
         }
 
-        if (!$duration && property_exists($this, 'lock_duration')) {
+        if (! $duration && property_exists($this, 'lock_duration')) {
             $duration = $this->lock_duration;
         }
 

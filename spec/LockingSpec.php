@@ -8,13 +8,11 @@ use Sofa\ModelLocking\Locking;
 use Sofa\ModelLocking\ModelLock;
 use Sofa\ModelLocking\ModelLocked;
 use Sofa\ModelLocking\ModelUnlocked;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Contracts\Events\Dispatcher;
 use Sofa\ModelLocking\ModelUnlockRequested;
 use Illuminate\Contracts\Auth\Authenticatable;
 
 describe('Sofa\ModelLocking\Locking', function () {
-
     /*
     |--------------------------------------------------------------------------
     | Arrangements for test cases reside below
@@ -26,7 +24,6 @@ describe('Sofa\ModelLocking\Locking', function () {
         expect($this->post->isLocked())->toBe(false);
     });
 
-
     it('checks if existing lock is still active', function () {
         expect($this->post->isLocked())->toBe(true);
 
@@ -34,12 +31,10 @@ describe('Sofa\ModelLocking\Locking', function () {
         expect($this->post->isLocked())->toBe(false);
     });
 
-
     it('gets user who locked model', function () {
         $this->lock->locked_until = Carbon::parse('+1 minute');
         expect($this->post->lockedBy())->toBe($this->user);
     });
-
 
     it('gets null as timestamp and user if model is not locked', function () {
         $this->post->modelLock = null;
@@ -47,12 +42,10 @@ describe('Sofa\ModelLocking\Locking', function () {
         expect($this->post->lockedBy())->toBeNull();
     });
 
-
     it('sets by default authenticated user as one who is locking the model', function () {
         $this->post->lock();
         expect($this->post->lockedBy())->toEqual($this->user);
     });
-
 
     it('unlocks the model on demand', function () {
         expect($this->post->isLocked())->toBe(true);
@@ -60,22 +53,21 @@ describe('Sofa\ModelLocking\Locking', function () {
         expect(isset($this->post->relations['modelLock']))->toBe(false);
     });
 
-
     it('lets you request unlock of a locked model', function () {
         $this->lock->setRelation('model', $this->post, false);
         $this->post->requestUnlock();
     });
 
-
     it('allows setting lock shortening when unlock request is made', function () {
         Monkey::patch('config', function ($key) {
-            if ($key == 'model_locking.request_shorten_duration') return '66 seconds';
+            if ($key == 'model_locking.request_shorten_duration') {
+                return '66 seconds';
+            }
         });
         $this->lock->setRelation('model', $this->post);
         $this->post->requestUnlock();
         expect($this->post->lockedUntil())->toEqual(Carbon::now()->addSeconds(66)->toDateTimeString());
     });
-
 
     it('verifies if model can be accessed with provided token', function () {
         expect($this->post->isAccessible('invalid_token'))->toBe(false);
@@ -84,12 +76,10 @@ describe('Sofa\ModelLocking\Locking', function () {
         expect($this->post->isAccessible())->toBe(true);
     });
 
-
     it('allows passing user_id as locking user', function () {
         $this->post->lock('11 minutes', 11);
         expect($this->post->modelLock->user_id)->toBe(11);
     });
-
 
     it('allows passing user instance as only param to `lock` method', function () {
         $other_user = Stub::create(['implements' => Authenticatable::class]);
@@ -98,9 +88,7 @@ describe('Sofa\ModelLocking\Locking', function () {
         expect($this->post->modelLock->user_id)->toBe(99);
     });
 
-
     context('Lock duration precedence', function () {
-
         it('locks the model for provided time by given user', function () {
             $this->post->lock('2 minutes', $this->user);
             expect($this->post->lockedUntil())->toEqual(Carbon::now()->addMinutes(2)->toDateTimeString());
@@ -115,8 +103,13 @@ describe('Sofa\ModelLocking\Locking', function () {
 
         it('then falls back to the config', function () {
             Monkey::patch('config', function ($key) {
-                if ($key == 'model_locking.duration') return '10 minutes';
-                if ($key == 'model_locking.use_authenticated_user') return false;
+                if ($key == 'model_locking.duration') {
+                    return '10 minutes';
+                }
+
+                if ($key == 'model_locking.use_authenticated_user') {
+                    return false;
+                }
             });
             $this->post->lock();
             expect($this->post->lockedUntil())->toEqual(Carbon::now()->addMinutes(10)->toDateTimeString());
@@ -128,9 +121,7 @@ describe('Sofa\ModelLocking\Locking', function () {
         });
     });
 
-
     context('Fires broadcasting events to make push notifications a cinch', function () {
-
         it('fires event when model is being locked', function () {
             expect($this->events)->toReceive('fire')->with(Arg::toEqual(new ModelLocked($this->post)));
             $this->post->lock();
@@ -149,7 +140,6 @@ describe('Sofa\ModelLocking\Locking', function () {
             $this->post->requestUnlock('requesting user', 'request message');
         });
     });
-
 
     /*
     |--------------------------------------------------------------------------
@@ -199,7 +189,7 @@ describe('Sofa\ModelLocking\Locking', function () {
 
     given('post', function () {
         $PostModel = Stub::create(['uses' => Locking::class]);
-        $post = new $PostModel;
+        $post = new $PostModel();
         $post->modelLock = $this->lock;
         $post->relations = ['modelLock' => $this->lock];
         Stub::on($post)->method('getEventDispatcher')->andReturn($this->events);
