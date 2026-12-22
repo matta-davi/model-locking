@@ -24,16 +24,17 @@
         }
     ],
     "require": {
-        "php": "^7.3|^8.0",
-        "illuminate/database": "^8.0|^9.0|^10.0",
-        "illuminate/queue": "^8.0|^9.0|^10.0"
+        "php": "^8.2",
+        "illuminate/console": "^12.0|^13.0",
+        "illuminate/contracts": "^12.0|^13.0",
+        "illuminate/database": "^12.0|^13.0",
+        "illuminate/queue": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0"
     },
     "require-dev": {
-        "kahlan/kahlan": "~2.5",
-        "phpunit/phpunit": "^9.5",
-        "orchestra/testbench": "^6.23|^7.2",
-        "friendsofphp/php-cs-fixer": "^3.2",
-        "brianium/paratest": "^6.3"
+        "orchestra/testbench": "^10.0|^11.0",
+        "phpunit/phpunit": "^11.5|^12.0",
+        "friendsofphp/php-cs-fixer": "^3.64"
     },
     "autoload": {
         "psr-4": {
@@ -46,6 +47,7 @@
         }
     },
     "minimum-stability": "stable",
+    "prefer-stable": true,
     "extra": {
         "laravel": {
             "providers": [
@@ -58,7 +60,9 @@
         "check-style": "./vendor/bin/php-cs-fixer fix --dry-run",
         "fix-style": "./vendor/bin/php-cs-fixer fix",
         "test": "./vendor/bin/phpunit",
-        "test-debug": "export _PHPUNIT_DEBUG=1; ./vendor/bin/phpunit",
-        "test-cov": "phpdbg -qrr ./vendor/bin/phpunit --coverage-html coverage --coverage-text --colors=always"
+        "test-cov": [
+            "@putenv XDEBUG_MODE=coverage",
+            "./vendor/bin/phpunit --coverage-html coverage --coverage-text"
+        ]
     }
 }
