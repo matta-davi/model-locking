@@ -18,8 +18,11 @@ class ServiceProvider extends \Illuminate\Support\ServiceProvider
 
         $this->publishes([
             $stubs . '/config.stub' => config_path('model_locking.php'),
+        ], 'model-locking-config');
+
+        $this->publishesMigrations([
             $stubs . '/migration.stub' => database_path("migrations/{$timestamp}_create_model_locks_table.php"),
-        ]);
+        ], 'model-locking-migrations');
     }
 
     public function register()

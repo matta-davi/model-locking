@@ -26,7 +26,7 @@ return [
     /*
     |--------------------------------------------------------------------------
     | Duration of the shortened lock after unlock request have been submitted.
-    | By default unlock request does not reduce lcok duration, however you
+    | By default unlock request does not reduce lock duration, however you
     | are free to change this behaviour by specifying new duration here.
     |--------------------------------------------------------------------------
     */
@@ -35,9 +35,10 @@ return [
     /*
     |--------------------------------------------------------------------------
     | Model used for the lock relation, referencing one, who locked model.
+    | When null, the model of the auth.providers.users.model config is used.
     |--------------------------------------------------------------------------
     */
-    'user_model' => 'App\User',
+    'user_model' => null,
 
     /*
     |--------------------------------------------------------------------------
@@ -65,5 +66,6 @@ return [
     'broadcast_as' => [
         Sofa\ModelLocking\ModelLocked::class => null,
         Sofa\ModelLocking\ModelUnlocked::class => null,
+        Sofa\ModelLocking\ModelUnlockRequested::class => null,
     ],
 ];
