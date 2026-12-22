@@ -29,4 +29,18 @@ class UserRelationTest extends TestCase
 
         $this->assertInstanceOf(Admin::class, (new ModelLock())->user()->getRelated());
     }
+
+    public function test_last_resort_default_is_the_laravel_skeleton_user_model()
+    {
+        if (! class_exists('App\\Models\\User', false)) {
+            class_alias(User::class, 'App\\Models\\User');
+        }
+
+        config([
+            'model_locking.user_model' => null,
+            'auth.providers.users' => ['driver' => 'database', 'table' => 'users'],
+        ]);
+
+        $this->assertInstanceOf('App\\Models\\User', (new ModelLock())->user()->getRelated());
+    }
 }

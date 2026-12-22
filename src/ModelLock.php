@@ -194,7 +194,7 @@ class ModelLock extends Model
      */
     public function user()
     {
-        $model = config('model_locking.user_model') ?: config('auth.providers.users.model', 'App\User');
+        $model = config('model_locking.user_model') ?: config('auth.providers.users.model', 'App\Models\User');
 
         return $this->belongsTo($model);
     }
