@@ -30,9 +30,10 @@ return $config->setRules([
                 'break', 'case', 'continue', 'curly_brace_block',
                 'default', 'extra', 'parenthesis_brace_block',
                 'return', 'square_brace_block', 'switch', 'throw',
-                'use', 'use_trait',
+                'use',
             ],
         ],
+        'class_attributes_separation' => ['elements' => ['trait_import' => 'none']],
         'cast_spaces' => [
             'space' => 'single',
         ],
@@ -66,7 +67,7 @@ return $config->setRules([
         'declare_equal_normalize' => [
             'space' => 'single',
         ],
-        'function_typehint_space' => true,
+        'type_declaration_spaces' => true,
         'no_leading_import_slash' => true,
         'blank_line_before_statement' => [
             'statements' => [
@@ -82,20 +83,18 @@ return $config->setRules([
         'method_chaining_indentation' => true,
         'no_whitespace_in_blank_line' => true,
         'blank_line_after_opening_tag' => true,
-        'no_trailing_comma_in_list_call' => true,
         'list_syntax' => ['syntax' => 'short'],
         // public function getTimezoneAttribute( ? Banana $value) becomes public function getTimezoneAttribute(?Banana $value)
-        'compact_nullable_typehint' => true,
+        'compact_nullable_type_declaration' => true,
         'explicit_string_variable' => true,
         'no_leading_namespace_whitespace' => true,
         'trailing_comma_in_multiline' => ['elements' => ['arrays']],
         'not_operator_with_successor_space' => true,
         'object_operator_without_whitespace' => true,
-        'single_blank_line_before_namespace' => true,
         'no_blank_lines_after_class_opening' => true,
         'no_blank_lines_after_phpdoc' => true,
         'no_whitespace_before_comma_in_array' => true,
-        'no_trailing_comma_in_singleline_array' => true,
+        'no_trailing_comma_in_singleline' => true,
         'multiline_whitespace_before_semicolons' => [
             'strategy' => 'no_multi_line',
         ],
